@@ -345,10 +345,11 @@ class Plik(Base):
         ForeignKey("wersje_pracy.wpis_id", ondelete="CASCADE"), nullable=False
     )
     nazwa: Mapped[str] = mapped_column(String(255), nullable=False)
+    sciezka: Mapped[str] = mapped_column(String(500), unique=True, nullable=False)
     format: Mapped[FormatPliku] = mapped_column(
         sa_enum(FormatPliku, "format_pliku"), nullable=False
     )
-    rozmiar_mb: Mapped[int] = mapped_column(nullable=False)
+    rozmiar_bajtow: Mapped[int] = mapped_column(nullable=False)
 
 
 class Odnosnik(Base):
